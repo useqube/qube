@@ -1,6 +1,7 @@
 import { businessPlan, marketBrief, tradePlan } from './generators.js';
 import { marketSentiment } from './sentiment.js';
 import { CALC_TYPES, MACRO_INDICATORS, analyzeMarket, financeCalculator, fxRate, macroIndicator, marketQuote } from './finance.js';
+import { scanMarket } from './scanner.js';
 
 // Tools the assistant can call to get real data instead of guessing.
 // Weather, Wikipedia, reading web pages, the calculator and the clock work without any API key.
@@ -447,6 +448,20 @@ Rates are in percent (10 means 10%). Always use this instead of doing the maths 
     },
     run: marketBrief,
     label: () => 'generating the market brief',
+  },
+  {
+    name: 'scan_market',
+    description:
+      'Scans the 60 most liquid crypto coins on Binance at once and lists setups: trend up/down (5-signal check), oversold/overbought (RSI), breakouts/breakdowns past the 30-bar range, volume spikes. Use for "what setups are there", "which coins are oversold", "find breakouts", "scan the market".',
+    parameters: {
+      type: 'object',
+      properties: {
+        interval: { type: 'string', enum: ['1d', '4h'], description: 'Candle timeframe. Default 1d.' },
+        filter: { type: 'string', enum: ['all', 'trend_up', 'trend_down', 'oversold', 'overbought', 'breakout', 'volume'], description: 'Which setups to list. Default all.' },
+      },
+    },
+    run: scanMarket,
+    label: (a) => `scanning the market${a?.filter && a.filter !== 'all' ? ` for ${a.filter.replace('_', ' ')}` : ''}`,
   },
   {
     name: 'generate_business_plan',

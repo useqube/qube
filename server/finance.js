@@ -93,7 +93,7 @@ function maxDrawdown(v) {
 
 const PERIODS_PER_YEAR = { '1h': 24 * 365, '4h': 6 * 365, '1d': 365, '1w': 52 };
 
-function analyse(candles, interval, assetType) {
+export function analyse(candles, interval, assetType) {
   const closes = candles.map((c) => c.close);
   const last = closes[closes.length - 1];
   const ret = (bars) => (closes.length > bars ? ((last - closes[closes.length - 1 - bars]) / closes[closes.length - 1 - bars]) * 100 : null);
@@ -145,7 +145,7 @@ export function cryptoSymbol(input) {
 
 const BINANCE_INTERVAL = { '1h': '1h', '4h': '4h', '1d': '1d', '1w': '1w' };
 
-async function cryptoCandles(symbol, interval, limit) {
+export async function cryptoCandles(symbol, interval, limit) {
   const rows = await getJSON(`${BINANCE}/klines?symbol=${symbol}&interval=${BINANCE_INTERVAL[interval]}&limit=${limit}`);
   return rows.map((r) => ({ time: r[0], open: +r[1], high: +r[2], low: +r[3], close: +r[4], volume: +r[5] }));
 }

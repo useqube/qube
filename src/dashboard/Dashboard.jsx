@@ -64,6 +64,10 @@ export default function Dashboard() {
     setChatGen(id);
     openChat();
   };
+  const openPlan = (symbol) => {
+    setChatGen({ id: 'trade_plan', preset: { asset: 'crypto', symbol } });
+    openChat();
+  };
   const openDesk = (view) => {
     setChatDesk(view);
     openChat();
@@ -99,6 +103,19 @@ export default function Dashboard() {
         .catch(() => setBrief((b) => ({ ...b, error: 'The QUBE server is not reachable.' })));
     load();
     const t = setInterval(() => document.visibilityState === 'visible' && load(), 90_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Market scanner: the strongest setups among the most liquid coins (cached 3 minutes on the server).
+  const [scan, setScan] = useState(null);
+  useEffect(() => {
+    const load = () =>
+      fetch(apiUrl('/api/generate'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'market_scan', input: { interval: '1d', filter: 'all' } }) })
+        .then((r) => r.json())
+        .then((j) => j.card && setScan(j.card))
+        .catch(() => {});
+    load();
+    const t = setInterval(() => document.visibilityState === 'visible' && load(), 180_000);
     return () => clearInterval(t);
   }, []);
 
@@ -388,8 +405,39 @@ export default function Dashboard() {
             <p className="dcard-sub">24h, coins with at least $5M volume</p>
           </Card>
 
+          {/* Market scanner */}
+          <Card
+            className="span-2"
+            title="Top setups"
+            machine={<Machine kind="market_scan" scale={0.3} screen={scan?.matches?.length ? { bars: scan.matches.slice(0, 8).map((m) => m.change24h) } : undefined} />}
+            action={<button className="dcard-more" onClick={() => openGenerator('market_scan')}>Scan</button>}
+          >
+            {!scan && <p className="dcard-empty">Scanning the market…</p>}
+            {scan && (
+              <>
+                <ul className="dash-setups">
+                  {scan.matches.slice(0, 5).map((m) => (
+                    <li key={m.symbol}>
+                      <button onClick={() => openPlan(m.base)} title={`Trade plan for ${m.base}`}>
+                        <b>{m.base}</b>
+                        <span className="dash-setup-tags">
+                          {m.tags.slice(0, 3).map((t) => (
+                            <span key={t.text} className={`scan-tag tone-${t.tone}`}>{t.text}</span>
+                          ))}
+                        </span>
+                        <Chip v={m.change24h} />
+                        <span className="dash-setup-go">Plan →</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="dcard-sub">{scan.headline?.[0]?.value} most liquid coins · daily candles · tap a coin for its trade plan</p>
+              </>
+            )}
+          </Card>
+
           {/* Generators */}
-          <Card className="span-2 gens-card" title="Generators">
+          <Card className="span-3 gens-card" title="Generators">
             <div className="dash-gens">
               {GENERATORS.map((g) => (
                 <button key={g.id} className="gens-row" onClick={() => openGenerator(g.id)}>

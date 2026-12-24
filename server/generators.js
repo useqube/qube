@@ -7,6 +7,7 @@
 
 import { BINANCE, chartFrom, fmt, getJSON, loadMarket, pct, rsi, sma, usdToIdr } from './finance.js';
 import { getSentiment } from './sentiment.js';
+import { scanMarket } from './scanner.js';
 
 const num = (v, name, { min = -Infinity, fallback } = {}) => {
   if ((v === undefined || v === null || v === '') && fallback !== undefined) return fallback;
@@ -438,6 +439,7 @@ export const GENERATORS = {
   trade_plan: tradePlan,
   market_brief: marketBrief,
   business_plan: businessPlan,
+  market_scan: scanMarket,
 };
 
 export async function runGenerator(type, input) {

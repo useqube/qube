@@ -29,6 +29,21 @@ export const GENERATORS = [
     fields: [{ key: 'coins', label: 'Coins to feature', type: 'text', def: 'BTC, ETH, SOL, BNB, XRP', placeholder: 'up to 8, comma separated' }],
   },
   {
+    id: 'market_scan',
+    title: 'Market scanner',
+    desc: 'Scans the 60 most liquid coins at once for setups: trend, oversold or overbought, breakouts and volume spikes.',
+    fields: [
+      { key: 'interval', label: 'Timeframe', type: 'seg', options: [['1d', '1D'], ['4h', '4H']], def: '1d' },
+      {
+        key: 'filter',
+        label: 'Show',
+        type: 'seg',
+        options: [['all', 'All'], ['trend_up', 'Trend up'], ['trend_down', 'Trend down'], ['oversold', 'Oversold'], ['overbought', 'Overbought'], ['breakout', 'Breakouts']],
+        def: 'all',
+      },
+    ],
+  },
+  {
     id: 'business_plan',
     title: 'Business plan',
     desc: 'Unit economics, break-even, month-by-month profit and payback for your business idea.',
@@ -79,6 +94,7 @@ export default function Generators({ initial, preset, onExplain }) {
   useEffect(() => {
     if (!preset) return;
     setInputs((prev) => ({ ...prev, trade_plan: { ...(prev.trade_plan || {}), asset: preset.asset, symbol: preset.symbol } }));
+    setActive('trade_plan');
   }, [preset]);
 
   useEffect(() => {
@@ -136,6 +152,12 @@ export default function Generators({ initial, preset, onExplain }) {
     setTimeout(() => setRun((r) => ({ ...r, [id]: next })), wait);
   };
 
+  // A scanner match becomes a trade plan: fill in the symbol and switch machines.
+  const planFor = (m) => {
+    setInputs((prev) => ({ ...prev, trade_plan: { ...(prev.trade_plan || {}), asset: 'crypto', symbol: m.base } }));
+    setActive('trade_plan');
+  };
+
   const statusText = {
     idle: 'ready',
     running: 'generating from live data…',
@@ -184,7 +206,7 @@ export default function Generators({ initial, preset, onExplain }) {
 
       <form className="gen-form" onSubmit={generate}>
         {gen.fields.map((f) => (
-          <label key={f.key} className={`gen-field ${f.type === 'seg' ? 'is-seg' : ''} ${f.key === 'coins' ? 'is-wide' : ''}`}>
+          <label key={f.key} className={`gen-field ${f.type === 'seg' ? 'is-seg' : ''} ${f.key === 'coins' || f.key === 'filter' ? 'is-wide' : ''}`}>
             <span>{f.label}</span>
             {f.type === 'seg' ? (
               <span className="seg" role="radiogroup" aria-label={f.label}>
@@ -219,7 +241,7 @@ export default function Generators({ initial, preset, onExplain }) {
       </form>
 
       {status.state === 'error' && <p className="msg-error">{status.error}</p>}
-      {status.state === 'done' && status.card && <GeneratorCard card={status.card} onExplain={onExplain} />}
+      {status.state === 'done' && status.card && <GeneratorCard card={status.card} onExplain={onExplain} onPlan={planFor} />}
     </div>
   );
 }

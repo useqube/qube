@@ -1429,7 +1429,7 @@ html, body { overflow-x: clip; }
 .m-gauge-val { font-family: var(--mono); font-size: 9px; fill: #ff8a50; }
 /* Dashboard: generators share a row with the movers card */
 .gens-card .dash-gens { grid-template-columns: 1fr; gap: 8px; }
-@media (min-width: 1001px) { .gens-card .dash-gens { grid-template-columns: repeat(3, 1fr); } .gens-card .gens-row { grid-template-columns: 1fr; justify-items: start; padding: 0 12px 12px; } .gens-card .gens-row .example-arrow { display: none; } }
+@media (min-width: 1001px) { .gens-card .dash-gens { grid-template-columns: repeat(4, 1fr); } .gens-card .gens-row { grid-template-columns: 1fr; justify-items: start; padding: 0 12px 12px; } .gens-card .gens-row .example-arrow { display: none; } }
 
 /* X and GitHub links */
 .social-icons { display: flex; align-items: center; gap: 6px; }
@@ -1498,3 +1498,43 @@ html, body { overflow-x: clip; }
 .gen-soon { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line); font-size: 13px; line-height: 1.5; color: var(--muted); }
 .gen-soon .soon-badge { margin: 0 6px 0 0; }
 .gen-soon b { color: var(--ink); font-weight: 500; }
+
+/* Market scanner results */
+.scan-list { list-style: none; display: grid; margin: 12px 0 4px; border-top: 1px solid var(--faint); }
+.scan-row { display: grid; grid-template-columns: minmax(70px, 1fr) 60px auto auto; grid-template-areas: "coin spark price plan" "tags tags tags tags"; align-items: center; gap: 6px 12px; padding: 10px 2px; border-bottom: 1px solid var(--faint); }
+.scan-coin { grid-area: coin; display: grid; gap: 2px; min-width: 0; }
+.scan-coin b { font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.scan-coin span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.scan-spark { grid-area: spark; width: 60px; height: 20px; overflow: visible; }
+.scan-spark polyline { fill: none; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.scan-spark.up polyline { stroke: #1f8a4c; } .scan-spark.down polyline { stroke: #c8352f; }
+.scan-price { grid-area: price; display: grid; justify-items: end; gap: 2px; font-family: var(--mono); }
+.scan-price b { font-size: 13px; font-weight: 500; }
+.scan-price span { font-size: 11px; } .scan-price .up { color: #1f8a4c; } .scan-price .down { color: #c8352f; }
+.scan-tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 5px; }
+.scan-tag { font-family: var(--mono); font-size: 10.5px; padding: 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.scan-tag.tone-up { color: #1f8a4c; border-color: rgb(31 138 76 / .35); background: rgb(31 138 76 / .07); }
+.scan-tag.tone-down { color: #c8352f; border-color: rgb(200 53 47 / .35); background: rgb(200 53 47 / .06); }
+.scan-plan { grid-area: plan; font-family: var(--mono); font-size: 11.5px; padding: 7px 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); white-space: nowrap; }
+.scan-plan:hover { background: var(--signal); border-color: var(--signal); }
+.scan-empty { margin: 12px 0; font-size: 13px; color: var(--muted); }
+.gen-field.is-wide .seg { flex-wrap: wrap; }
+.gen-field.is-wide .seg button { min-height: 40px; }
+@media (max-width: 520px) {
+  .gen-field.is-wide .seg button { flex: 1 1 33%; border-top: 1px solid var(--faint); }
+}
+.gen-picker { grid-template-columns: repeat(4, 1fr); }
+.gen-strip { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) {
+  .gen-picker, .gen-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Dashboard: top setups from the scanner */
+.dash-setups { list-style: none; display: grid; border-top: 1px solid var(--faint); margin-top: 6px; }
+.dash-setups li { border-bottom: 1px solid var(--faint); }
+.dash-setups button { width: 100%; display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; gap: 10px; padding: 8px 2px; text-align: left; color: var(--ink); }
+.dash-setups button:hover .dash-setup-go { color: var(--signal); }
+.dash-setups b { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.dash-setup-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.dash-setup-go { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+@media (max-width: 760px) { .dash-setups button { grid-template-columns: 56px 1fr auto; } .dash-setup-go { display: none; } }

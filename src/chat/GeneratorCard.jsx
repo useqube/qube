@@ -64,6 +64,53 @@ function Bars({ bars }) {
   );
 }
 
+const fmtPrice = (v) => (v >= 1000 ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : v >= 1 ? v.toFixed(3) : v.toPrecision(3));
+
+function Spark({ data, up }) {
+  if (!data?.length) return null;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const span = max - min || 1;
+  const pts = data.map((v, i) => `${(i / (data.length - 1)) * 60},${18 - ((v - min) / span) * 16}`).join(' ');
+  return (
+    <svg className={`scan-spark ${up ? 'up' : 'down'}`} viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={pts} />
+    </svg>
+  );
+}
+
+// Scanner matches: one row per coin, with its signals and a button to build a trade plan.
+function ScanList({ matches, onPlan }) {
+  if (!matches.length) return <p className="scan-empty">Nothing matches this filter right now. Try another filter or the 4H timeframe.</p>;
+  return (
+    <ul className="scan-list">
+      {matches.map((m) => (
+        <li key={m.symbol} className="scan-row">
+          <div className="scan-coin">
+            <b>{m.base}</b>
+            <span>RSI {m.rsi != null ? Math.round(m.rsi) : '—'} · trend {m.trend}</span>
+          </div>
+          <Spark data={m.spark} up={m.spark?.at(-1) >= m.spark?.[0]} />
+          <div className="scan-price">
+            <b>{fmtPrice(m.price)}</b>
+            <span className={m.change24h >= 0 ? 'up' : 'down'}>{`${m.change24h >= 0 ? '+' : ''}${m.change24h.toFixed(2)}%`}</span>
+          </div>
+          <div className="scan-tags">
+            {m.tags.map((t) => (
+              <span key={t.text} className={`scan-tag tone-${t.tone}`}>{t.text}</span>
+            ))}
+          </div>
+          {onPlan && (
+            <button type="button" className="scan-plan" onClick={() => onPlan(m)}>
+              Plan →
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // What the machine's screen shows for a finished card: the real chart or bars from it.
 export function screenFromCard(card) {
   if (!card) return undefined;
@@ -79,12 +126,13 @@ export function cardToText(card) {
     lines.push('', s.title);
     s.rows.forEach(([k, v]) => lines.push(`• ${k}: ${v}`));
   });
+  card.matches?.forEach((m) => lines.push(`• ${m.base}: ${m.price} USD, 24h ${m.change24h.toFixed(2)}%, RSI ${m.rsi != null ? Math.round(m.rsi) : 'n/a'} · ${m.tags.map((t) => t.text).join(', ')}`));
   if (card.notes?.length) lines.push('', ...card.notes.map((n) => `• ${n}`));
   lines.push('', `Source: ${card.source}`);
   return lines.join('\n');
 }
 
-export default function GeneratorCard({ card, onExplain, compact = false }) {
+export default function GeneratorCard({ card, onExplain, onPlan, compact = false }) {
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(!compact);
   if (!card) return null;
@@ -123,7 +171,8 @@ export default function GeneratorCard({ card, onExplain, compact = false }) {
       )}
 
       {card.chart && <PriceChart chart={card.chart} />}
-      {card.bars && <Bars bars={card.bars} />}
+      {card.bars && !card.matches && <Bars bars={card.bars} />}
+      {card.matches && <ScanList matches={card.matches} onPlan={onPlan} />}
 
       {open ? (
         <>

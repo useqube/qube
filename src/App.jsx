@@ -28,6 +28,7 @@ const SPECS = [
   ['Technicals', 'Trend, RSI, MACD, SMA 20/50/200, Bollinger, ATR'],
   ['Risk', 'Position size · risk:reward · ATR stop levels'],
   ['Business', 'ROI · CAGR · NPV · IRR · break-even · margin'],
+  ['Scanner', '60 liquid coins · trend · RSI · breakouts · volume'],
   ['Sentiment', 'Fear & Greed · BTC dominance · trending coins'],
   ['Currencies', 'Daily reference rates for major currencies'],
   ['Economy', 'World Bank data by country: GDP, inflation, rates'],

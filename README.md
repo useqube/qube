@@ -56,7 +56,7 @@
 | **Desk** | **Watchlist** with 48-hour trend lines, **portfolio** with value and profit/loss, and **price alerts** with sound, pop-up and browser notification. |
 | **Sentiment** | Crypto Fear & Greed Index with a gauge and 30-day chart, BTC dominance, total market cap and trending coins. |
 | **Dashboard** | One screen at `/dashboard` with the market, sentiment, your portfolio, watchlist, alerts and the biggest moves of the day. |
-| **Market scanner** *(coming soon)* | Scans 50+ coins at once for setups: trend aligned, oversold or overbought, breakouts. One tap turns a match into a trade plan. |
+| **Market scanner** | Scans the 60 most liquid coins at once for setups: trend up or down, oversold or overbought, breakouts and volume spikes. One tap turns a match into a trade plan. |
 
 Every market number comes from a real source. The AI only explains the numbers; it does not make them up.
 
@@ -86,10 +86,13 @@ Each generator is its own 3D machine. Fill in a few inputs, the machine runs, an
 |---|---|
 | ![Generator machine](docs/screens/generator-machine.png) | ![Trade plan card with entry, stop, targets and chart](docs/screens/generator-trade-plan.png) |
 
+![Market scanner: setups across the most liquid coins, each with a Plan button](docs/screens/scanner.png)
+
 | Generator | What you get |
 |---|---|
 | **Trade plan** | Direction from a 5-signal trend check, entry and better-entry zone, ATR/structure stop, targets at 1:1.5 and 1:3, position size for your account, chart with the levels. |
 | **Market brief** | Risk-on / risk-off mood, breadth, majors with 24h and 7d change, top gainers and losers. |
+| **Market scanner** | The strongest setups among the 60 most liquid coins (daily or 4-hour candles): 5-signal trend, RSI extremes, breakouts past the 30-bar range, volume spikes. Each match has a **Plan →** button. |
 | **Business plan** | Unit economics, break-even, month-by-month profit, payback month and cash curve, from your own numbers. |
 
 ### Desk: watchlist, portfolio, alerts
@@ -157,6 +160,7 @@ qube/
 │   ├── tools.js               # tool definitions (weather, wiki, search, markets, maths…)
 │   ├── finance.js             # market data + indicators (SMA, EMA, RSI, MACD, ATR…)
 │   ├── generators.js          # trade plan, market brief, business plan
+│   ├── scanner.js             # market scanner: setups across the most liquid coins
 │   ├── sentiment.js           # Fear & Greed, global market, trending coins
 │   └── prices.js              # batch prices for the Desk
 └── src/                       # website (React)

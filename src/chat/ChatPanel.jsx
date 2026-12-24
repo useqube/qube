@@ -125,7 +125,8 @@ export default function ChatPanel({ open, onClose, prompt, onPromptUsed, generat
   // A generator requested from the page opens the Generators tab.
   useEffect(() => {
     if (open && generator) {
-      openGenerator(generator);
+      if (typeof generator === 'object') openGenerator(generator.id, generator.preset);
+      else openGenerator(generator);
       onGeneratorUsed?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -454,7 +455,7 @@ ${context}` : c })),
                 </p>
               ))}
               {(m.cards || []).map((c, ci) => (
-                <GeneratorCard key={`g${ci}`} card={c} />
+                <GeneratorCard key={`g${ci}`} card={c} onPlan={(m) => openGenerator('trade_plan', { asset: 'crypto', symbol: m.base })} />
               ))}
               {/* A generator card already includes its chart. */}
               {!(m.cards || []).length &&
