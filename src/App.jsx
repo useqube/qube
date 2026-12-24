@@ -10,6 +10,7 @@ import { AlertWatcher, Toasts } from './desk/AlertWatcher.jsx';
 import { fetchPrices } from './desk/store.js';
 import { SOCIAL, SocialIcon, SocialIcons } from './Social.jsx';
 import { TokenCA, TokenChip } from './Token.jsx';
+import { COMING_SOON } from './comingSoon.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -464,6 +465,15 @@ export default function App() {
                   </span>
                   <span className="example-arrow" aria-hidden="true">→</span>
                 </button>
+              ))}
+              {COMING_SOON.map((c) => (
+                <div key={c.id} className="gens-row is-soon" aria-disabled="true">
+                  <Machine kind={c.id} scale={0.36} />
+                  <span className="gens-row-text">
+                    <b>{c.title} <em className="soon-badge">Coming soon</em></b>
+                    <span>{c.desc}</span>
+                  </span>
+                </div>
               ))}
             </div>
             <p className="fineprint">Built from live data in seconds. No AI quota used. Information, not financial advice.</p>

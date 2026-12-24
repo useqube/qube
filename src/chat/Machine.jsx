@@ -13,6 +13,7 @@ const KINDS = {
   alerts: { code: 'DSK·03', name: 'ALERTS' },
   qube: { code: 'QUBE·01', name: 'MARKET DESK' },
   sentiment: { code: 'DSK·04', name: 'SENTIMENT' },
+  scanner: { code: 'GEN·04', name: 'SCANNER' },
 };
 
 // SVG path for a gear with `teeth` teeth.

@@ -56,6 +56,7 @@
 | **Desk** | **Watchlist** with 48-hour trend lines, **portfolio** with value and profit/loss, and **price alerts** with sound, pop-up and browser notification. |
 | **Sentiment** | Crypto Fear & Greed Index with a gauge and 30-day chart, BTC dominance, total market cap and trending coins. |
 | **Dashboard** | One screen at `/dashboard` with the market, sentiment, your portfolio, watchlist, alerts and the biggest moves of the day. |
+| **Market scanner** *(coming soon)* | Scans 50+ coins at once for setups: trend aligned, oversold or overbought, breakouts. One tap turns a match into a trade plan. |
 
 Every market number comes from a real source. The AI only explains the numbers; it does not make them up.
 

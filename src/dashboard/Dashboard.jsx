@@ -8,6 +8,7 @@ import { COLORS } from '../desk/Desk.jsx';
 import Gauge, { fgTone } from './Gauge.jsx';
 import { SocialIcons } from '../Social.jsx';
 import { TokenCA, TokenChip } from '../Token.jsx';
+import { COMING_SOON } from '../comingSoon.js';
 import { computePortfolio, fmtMoney, fmtPct, fmtPrice, inCurrency, itemKey, setDesk, useDesk, usePrices } from '../desk/store.js';
 import { apiUrl } from '../api.js';
 
@@ -399,6 +400,15 @@ export default function Dashboard() {
                   </span>
                   <span className="example-arrow" aria-hidden="true">→</span>
                 </button>
+              ))}
+              {COMING_SOON.map((c) => (
+                <div key={c.id} className="gens-row is-soon" aria-disabled="true">
+                  <Machine kind={c.id} scale={0.34} />
+                  <span className="gens-row-text">
+                    <b>{c.title} <em className="soon-badge">Coming soon</em></b>
+                    <span>{c.desc}</span>
+                  </span>
+                </div>
               ))}
             </div>
           </Card>

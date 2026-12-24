@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Machine from './Machine.jsx';
 import GeneratorCard, { screenFromCard } from './GeneratorCard.jsx';
 import { apiUrl } from '../api.js';
+import { COMING_SOON } from '../comingSoon.js';
 
 // The Generators tab: pick a machine, fill in a few inputs, and it builds a finished
 // output from live data via POST /api/generate (no AI quota used). "Explain with QUBE"
@@ -163,6 +164,11 @@ export default function Generators({ initial, preset, onExplain }) {
           </button>
         ))}
       </div>
+      {COMING_SOON.map((c) => (
+        <p key={c.id} className="gen-soon">
+          <em className="soon-badge">Coming soon</em> <b>{c.title}</b>: {c.desc}
+        </p>
+      ))}
 
       <div className={`gen-bay is-${status.state}`}>
         <Machine kind={gen.id} state={status.state} scale={0.92} className="gen-bay-machine" screen={screenFromCard(status.card)} />
