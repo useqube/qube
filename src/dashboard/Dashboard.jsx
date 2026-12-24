@@ -143,6 +143,7 @@ export default function Dashboard() {
         <nav className="dash-nav">
           <a href="/">Home</a>
           <a href="/dashboard" aria-current="page">Dashboard</a>
+          <a href="/status">Status</a>
         </nav>
         <div className="topbar-right">
           <SocialIcons />

@@ -48,7 +48,7 @@ const loadHistory = () => {
 };
 
 // Reads the server-sent event stream from /api/chat and calls onEvent for each event.
-async function streamChat(messages, signal, onEvent) {
+export async function streamChat(messages, signal, onEvent) {
   const res = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

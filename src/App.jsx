@@ -569,6 +569,7 @@ export default function App() {
             <a href="#specs">Features</a>
             <a href="#generators">Generators</a>
             <a href="#try-it">Try it</a>
+            <a href="/status">Live status</a>
           </div>
           <div>
             <h3>Follow</h3>
