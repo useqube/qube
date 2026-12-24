@@ -12,6 +12,7 @@ const KINDS = {
   portfolio: { code: 'DSK·02', name: 'PORTFOLIO' },
   alerts: { code: 'DSK·03', name: 'ALERTS' },
   qube: { code: 'QUBE·01', name: 'MARKET DESK' },
+  sentiment: { code: 'DSK·04', name: 'SENTIMENT' },
 };
 
 // SVG path for a gear with `teeth` teeth.
@@ -60,6 +61,20 @@ function Screen({ kind, screen, info }) {
   const line = screen?.line?.filter(Number.isFinite);
   const bars = screen?.bars?.filter(Number.isFinite);
   const parts = screen?.parts?.filter((f) => Number.isFinite(f) && f > 0);
+
+  // A gauge (e.g. Fear & Greed, 0..100).
+  if (Number.isFinite(screen?.gauge)) {
+    const v = Math.max(0, Math.min(100, screen.gauge));
+    const a = Math.PI * (1 - v / 100);
+    return (
+      <g>
+        <path d="M34 60 A25 25 0 0 1 84 60" className="m-gauge-scr" />
+        <line x1="59" y1="60" x2={(59 + Math.cos(a) * 20).toFixed(1)} y2={(60 - Math.sin(a) * 20).toFixed(1)} className="m-gauge-needle" />
+        <circle cx="59" cy="60" r="2.4" fill="#ff8a50" />
+        <text x="59" y="74" textAnchor="middle" className="m-gauge-val">{Math.round(v)}</text>
+      </g>
+    );
+  }
 
   // A plain word on the screen (used for the logo / profile picture).
   if (screen?.label) {

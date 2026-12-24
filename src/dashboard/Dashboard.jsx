@@ -5,6 +5,7 @@ import Machine from '../chat/Machine.jsx';
 import { GENERATORS } from '../chat/Generators.jsx';
 import { AlertWatcher, Toasts } from '../desk/AlertWatcher.jsx';
 import { COLORS } from '../desk/Desk.jsx';
+import Gauge, { fgTone } from './Gauge.jsx';
 import { computePortfolio, fmtMoney, fmtPct, fmtPrice, inCurrency, itemKey, setDesk, useDesk, usePrices } from '../desk/store.js';
 
 // The dashboard (/dashboard): one screen with what a returning user needs every day.
@@ -94,6 +95,18 @@ export default function Dashboard() {
         .catch(() => setBrief((b) => ({ ...b, error: 'The QUBE server is not reachable.' })));
     load();
     const t = setInterval(() => document.visibilityState === 'visible' && load(), 90_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const [senti, setSenti] = useState(null);
+  useEffect(() => {
+    const load = () =>
+      fetch('/api/sentiment')
+        .then((r) => r.json())
+        .then((j) => !j.error && setSenti(j))
+        .catch(() => {});
+    load();
+    const t = setInterval(() => document.visibilityState === 'visible' && load(), 5 * 60_000);
     return () => clearInterval(t);
   }, []);
 
@@ -205,6 +218,46 @@ export default function Dashboard() {
                 )}
               </>
             )}
+          </Card>
+
+          {/* Sentiment: one number (Fear & Greed) and names only; the rest behind Details. */}
+          <Card
+            title="Sentiment"
+            machine={<Machine kind="sentiment" scale={0.3} state={senti ? 'idle' : 'running'} screen={senti?.fearGreed ? { gauge: senti.fearGreed.now.value } : undefined} />}
+            action={senti && <button className="dcard-more" onClick={() => toggle('senti')}>{open.senti ? 'Less' : 'Details'}</button>}
+          >
+            {!senti && <p className="dcard-empty">Loading sentiment…</p>}
+            {senti?.fearGreed && (
+              <div className="senti">
+                <Gauge value={senti.fearGreed.now.value} label={senti.fearGreed.now.label} />
+                <div className={`senti-read tone-${fgTone(senti.fearGreed.now.value)}`}>
+                  <b className="dcard-big">{senti.fearGreed.now.value}</b>
+                  <span>{senti.fearGreed.now.label}</span>
+                </div>
+              </div>
+            )}
+            {senti?.trending?.length > 0 && (
+              <p className="senti-trend">
+                <span className="gen-tile-label">Trending</span> {senti.trending.slice(0, 5).map((t) => t.symbol).join(' · ')}
+              </p>
+            )}
+            {open.senti && senti && (
+              <ul className="dash-rows senti-rows">
+                {senti.fearGreed?.yesterday && (
+                  <li><b>Yesterday</b><span /><span>{senti.fearGreed.yesterday.value}</span><span className="dcard-sub">{senti.fearGreed.yesterday.label}</span></li>
+                )}
+                {senti.fearGreed?.weekAgo && (
+                  <li><b>A week ago</b><span /><span>{senti.fearGreed.weekAgo.value}</span><span className="dcard-sub">{senti.fearGreed.weekAgo.label}</span></li>
+                )}
+                {senti.global?.btcDominance != null && (
+                  <li><b>BTC dominance</b><span /><span>{senti.global.btcDominance.toFixed(1)}%</span><span /></li>
+                )}
+                {senti.global?.marketCapUsd != null && (
+                  <li><b>Crypto market cap</b><span /><span>${(senti.global.marketCapUsd / 1e12).toFixed(2)}T</span><Chip v={senti.global.marketCapChange24h} /></li>
+                )}
+              </ul>
+            )}
+            {senti && <p className="dcard-sub">Data: alternative.me · CoinGecko</p>}
           </Card>
 
           {/* Portfolio */}
@@ -326,7 +379,7 @@ export default function Dashboard() {
           </Card>
 
           {/* Generators */}
-          <Card className="span-3" title="Generators">
+          <Card className="span-2 gens-card" title="Generators">
             <div className="dash-gens">
               {GENERATORS.map((g) => (
                 <button key={g.id} className="gens-row" onClick={() => openGenerator(g.id)}>

@@ -1409,3 +1409,24 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) {
   .intro-copy::before { inset: -30px 0; }
 }
+
+/* Sentiment */
+.senti { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.gauge { max-width: 100%; height: auto; }
+.gauge-end { font-family: var(--mono); font-size: 9px; fill: var(--muted); }
+.gauge-needle { transform-origin: 100px 100px; animation: gneedle 1.2s cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes gneedle { from { transform: rotate(-90deg); } }
+.senti-read { display: grid; gap: 2px; padding-bottom: 6px; }
+.senti-read span { font-family: var(--mono); font-size: 12px; }
+.senti-read.tone-down b, .senti-read.tone-down span { color: #b8302c; }
+.senti-read.tone-warn b, .senti-read.tone-warn span { color: #b8400f; }
+.senti-read.tone-up b, .senti-read.tone-up span { color: #1a7f45; }
+.senti-trend { font-family: var(--mono); font-size: 12.5px; margin-top: 6px; }
+.senti-trend .gen-tile-label { margin-right: 6px; }
+.senti-rows li { grid-template-columns: minmax(0, 1.4fr) 0 auto minmax(60px, auto); }
+.m-gauge-scr { fill: none; stroke: #ff8a50; stroke-width: 5; stroke-linecap: round; opacity: 0.85; }
+.m-gauge-needle { stroke: #fff6ea; stroke-width: 2.2; stroke-linecap: round; }
+.m-gauge-val { font-family: var(--mono); font-size: 9px; fill: #ff8a50; }
+/* Dashboard: generators share a row with the movers card */
+.gens-card .dash-gens { grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 1001px) { .gens-card .dash-gens { grid-template-columns: repeat(3, 1fr); } .gens-card .gens-row { grid-template-columns: 1fr; justify-items: start; padding: 0 12px 12px; } .gens-card .gens-row .example-arrow { display: none; } }

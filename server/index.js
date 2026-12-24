@@ -6,6 +6,7 @@ import { providerStatus } from './providers.js';
 import { toolNames } from './tools.js';
 import { GENERATORS, runGenerator } from './generators.js';
 import { getPrices } from './prices.js';
+import { getSentiment } from './sentiment.js';
 
 const PORT = Number(process.env.API_PORT || 8787);
 const MAX_BODY = 200_000;
@@ -78,6 +79,13 @@ const server = http.createServer(async (req, res) => {
     return sendJSON(res, 200, { providers: providerStatus(), tools: toolNames() });
   }
   if (req.method === 'POST' && url.pathname === '/api/chat') return handleChat(req, res);
+  if (req.method === 'GET' && url.pathname === '/api/sentiment') {
+    try {
+      return sendJSON(res, 200, await getSentiment());
+    } catch (err) {
+      return sendJSON(res, 502, { error: err.message });
+    }
+  }
   // Desk prices (watchlist, portfolio, alerts).
   if (req.method === 'POST' && url.pathname === '/api/prices') {
     try {

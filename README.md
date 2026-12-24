@@ -39,7 +39,8 @@
 | **Ask QUBE** | Chat assistant with live tools: crypto and US stock prices, technical analysis (RSI, MACD, moving averages, ATR), FX, World Bank macro data, web search and exact finance maths. Answers in Indonesian or English. |
 | **Generators** | Machines that build finished outputs from live data: a **trade plan**, a **market brief** and a **business plan**. Computed in code, no AI quota used. |
 | **Desk** | **Watchlist** with 48-hour trend lines, **portfolio** in rupiah or dollars, and **price alerts** with sound, pop-up and browser notification. |
-| **Dashboard** | One screen at `/dashboard` with the market, your portfolio, watchlist, alerts and the biggest moves of the day. |
+| **Sentiment** | Crypto Fear & Greed Index with a gauge and 30-day chart, BTC dominance, total market cap and trending coins. |
+| **Dashboard** | One screen at `/dashboard` with the market, sentiment, your portfolio, watchlist, alerts and the biggest moves of the day. |
 
 Every market number comes from a real source. The AI only explains the numbers; it does not make them up.
 
@@ -85,7 +86,7 @@ The Desk is stored only in your browser (localStorage). Alerts are checked every
 
 ### Dashboard
 
-![Dashboard with market, portfolio, watchlist, alerts and generators](docs/screens/dashboard.png)
+![Dashboard with market, sentiment gauge, portfolio, watchlist, alerts and generators](docs/screens/dashboard.png)
 
 ### On a phone
 
@@ -105,7 +106,7 @@ flowchart LR
   W -->|/api/chat| A[QUBE API<br/>Node]
   A --> M[AI models<br/>Groq · OpenRouter · Gemini<br/>with fallback]
   M -->|tool calls| T[Tools]
-  T --> D[(Real data<br/>Binance · Twelve Data<br/>Frankfurter · World Bank<br/>Tavily · Wikipedia)]
+  T --> D[(Real data<br/>Binance · Twelve Data<br/>Frankfurter · World Bank<br/>alternative.me · CoinGecko<br/>Tavily · Wikipedia)]
   T -->|numbers| M
   M -->|answer + charts| W
   W -->|/api/generate| G[Generators<br/>trade plan · brief · business]
@@ -132,12 +133,13 @@ qube/
 ├── scripts/
 │   └── dev.mjs                # runs the website and the API together
 ├── server/                    # QUBE API (Node, no framework)
-│   ├── index.js               # HTTP server: /api/status, /api/chat, /api/generate, /api/prices
+│   ├── index.js               # HTTP server: /api/status, /api/chat, /api/generate, /api/prices, /api/sentiment
 │   ├── agent.js               # system prompt + tool-calling loop
 │   ├── providers.js           # AI providers and model fallback
 │   ├── tools.js               # tool definitions (weather, wiki, search, markets, maths…)
 │   ├── finance.js             # market data + indicators (SMA, EMA, RSI, MACD, ATR…)
 │   ├── generators.js          # trade plan, market brief, business plan
+│   ├── sentiment.js           # Fear & Greed, global market, trending coins
 │   └── prices.js              # batch prices for the Desk
 └── src/                       # website (React)
     ├── main.jsx               # routes: / (home) and /dashboard
@@ -160,7 +162,8 @@ qube/
     │   ├── AlertWatcher.jsx   # checks alerts, sound + pop-up + notification
     │   └── store.js           # Desk state (localStorage), prices, portfolio maths
     └── dashboard/
-        └── Dashboard.jsx      # /dashboard
+        ├── Dashboard.jsx      # /dashboard
+        └── Gauge.jsx          # Fear & Greed gauge
 ```
 
 ---
@@ -191,7 +194,7 @@ npm run dev
 | `TAVILY_API_KEY` | web search and news | yes |
 | `TWELVE_DATA_API_KEY` | US stocks | yes, personal use |
 
-At least one AI key is required. Crypto (Binance), FX (Frankfurter), macro data (World Bank), weather (Open-Meteo) and Wikipedia need no key.
+At least one AI key is required. Crypto (Binance), FX (Frankfurter), macro data (World Bank), sentiment (alternative.me, CoinGecko), weather (Open-Meteo) and Wikipedia need no key.
 
 ### Scripts
 
@@ -206,7 +209,7 @@ At least one AI key is required. Crypto (Binance), FX (Frankfurter), macro data 
 
 ## Data sources
 
-Binance public market data (crypto) · Twelve Data (US stocks) · Frankfurter (FX reference rates) · World Bank (macro) · Open-Meteo (weather) · Wikipedia · Tavily (web search) · Jina Reader (reading links).
+Binance public market data (crypto) · Twelve Data (US stocks) · Frankfurter (FX reference rates) · World Bank (macro) · Fear & Greed Index by alternative.me · CoinGecko (market cap, dominance, trending) · Open-Meteo (weather) · Wikipedia · Tavily (web search) · Jina Reader (reading links).
 
 The free plans of Twelve Data and Open-Meteo are for personal / non-commercial use. Check each provider's terms before running QUBE commercially. Indonesian (IDX) stocks are not available from any free source.
 

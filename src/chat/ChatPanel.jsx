@@ -15,6 +15,7 @@ const MARKET_FEATURES = [
   { kind: 'chart', tool: 'analyze_market', title: 'Technical analysis', prompt: 'Analyze BTC on the daily chart: trend, RSI, MACD and key levels.' },
   { kind: 'price', tool: 'market_quote', title: 'Live prices', prompt: 'What are ETH and SOL trading at right now, in USD and rupiah?' },
   { kind: 'finance', tool: 'finance_calculator', title: 'Risk & position', prompt: 'Account $10,000, risk 1%. Entry 45,600, stop 44,000, target 50,000. Position size and risk:reward?' },
+  { kind: 'gauge', tool: 'market_sentiment', title: 'Sentiment', prompt: 'How is crypto market sentiment today? Fear & Greed, dominance and trending coins.' },
   { kind: 'fx', tool: 'fx_rate', title: 'Currencies', prompt: 'How has USD/IDR moved over the last 90 days?' },
   { kind: 'macro', tool: 'macro_indicator', title: 'Macro economy', prompt: 'How have Indonesia’s inflation and GDP growth changed over the last 5 years?' },
   { kind: 'search', tool: 'web_search', title: 'Market news', prompt: 'What moved the crypto market this week? Cite sources.' },

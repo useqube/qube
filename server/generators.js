@@ -6,6 +6,7 @@
 // fallback), `card` is rendered by the browser (src/chat/GeneratorCard.jsx).
 
 import { BINANCE, chartFrom, fmt, getJSON, loadMarket, pct, rsi, sma, usdToIdr } from './finance.js';
+import { getSentiment } from './sentiment.js';
 
 const num = (v, name, { min = -Infinity, fallback } = {}) => {
   if ((v === undefined || v === null || v === '') && fallback !== undefined) return fallback;
@@ -221,6 +222,7 @@ async function buildBrief({ coins } = {}) {
     .filter(Boolean)
     .map((c) => `${c}USDT`);
 
+  const sentiment = getSentiment().catch(() => null);
   const [all, idr, ...daily] = await Promise.all([
     getJSON(`${BINANCE}/ticker/24hr?type=MINI`, { timeout: 25_000 }),
     usdToIdr(),
@@ -271,6 +273,7 @@ async function buildBrief({ coins } = {}) {
   else if (breadth <= 40 && avg < -0.5) [mood, tone] = ['Risk-off', 'down'];
 
   const btc = majors.find((x) => x.coin === 'BTC') || majors[0];
+  const fg = (await sentiment)?.fearGreed?.now;
   const rp = (usd) => (idr ? ` · Rp ${fmt(Math.round(usd * idr), 0)}` : '');
 
   const out = done({
@@ -305,6 +308,7 @@ async function buildBrief({ coins } = {}) {
       {
         title: 'Market',
         rows: [
+          ...(fg ? [['Fear & Greed', `${fg.value}/100 · ${fg.label} (alternative.me)`]] : []),
           ['Liquid coins tracked', `${withChange.length} (24h volume ≥ $5M)`],
           ['24h volume of those coins', `$${fmt(totalVol / 1e9, 2)} B`],
         ],
@@ -317,7 +321,7 @@ async function buildBrief({ coins } = {}) {
     ],
   });
   // Raw numbers for the dashboard (the card above is for people, this is for code).
-  out.card.data = { mood, tone, breadth, up, total: withChange.length, avg, usdIdr: idr, majors, gainers, losers };
+  out.card.data = { mood, tone, breadth, up, total: withChange.length, avg, usdIdr: idr, majors, gainers, losers, fearGreed: fg || null };
   return out;
 }
 

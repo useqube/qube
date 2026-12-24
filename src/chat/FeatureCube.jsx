@@ -70,6 +70,13 @@ const ICONS = {
       <circle cx="17" cy="17" r="2.5" />
     </>
   ),
+  gauge: (
+    <>
+      <path d="M4 16a8 8 0 0 1 16 0" />
+      <path d="M12 16l4-5" />
+      <circle cx="12" cy="16" r="1.4" />
+    </>
+  ),
   core: (
     <>
       <rect x="6" y="6" width="12" height="12" rx="1.5" />
@@ -90,6 +97,7 @@ export const TOOL_KIND = {
   fx_rate: 'fx',
   macro_indicator: 'macro',
   finance_calculator: 'finance',
+  market_sentiment: 'gauge',
 };
 
 const FACES = ['front', 'back', 'right', 'left', 'top', 'bottom'];

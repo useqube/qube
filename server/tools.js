@@ -1,4 +1,5 @@
 import { businessPlan, marketBrief, tradePlan } from './generators.js';
+import { marketSentiment } from './sentiment.js';
 import { CALC_TYPES, MACRO_INDICATORS, analyzeMarket, financeCalculator, fxRate, macroIndicator, marketQuote } from './finance.js';
 
 // Tools the assistant can call to get real data instead of guessing.
@@ -402,6 +403,15 @@ Rates are in percent (10 means 10%). Always use this instead of doing the maths 
     },
     run: financeCalculator,
     label: (a) => `running ${String(a.type).replace(/_/g, ' ')}`,
+  },
+
+  {
+    name: 'market_sentiment',
+    description:
+      'Crypto market sentiment from real sources: the Fear & Greed Index (today, yesterday, a week ago, plus a 30-day chart for the user), total crypto market cap and 24h change, BTC/ETH dominance, and trending coins on CoinGecko. Use for "how is sentiment", "fear or greed", "is the market scared", dominance, total market cap, or trending coins.',
+    parameters: { type: 'object', properties: {} },
+    run: marketSentiment,
+    label: () => 'reading market sentiment',
   },
 
   // ---------- Generators: finished outputs shown to the user as cards ----------

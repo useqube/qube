@@ -59,7 +59,8 @@ export default function PriceChart({ chart }) {
   const last = pts[pts.length - 1].c;
   const shown = hover != null ? pts[hover] : null;
   const value = shown ? shown.c : last;
-  const change = ((value - first) / first) * 100;
+  const isIndex = chart.unit === 'index';
+  const change = isIndex ? value - first : ((value - first) / first) * 100;
   const up = change >= 0;
   const grid = [0.25, 0.5, 0.75].map((f) => PAD.t + f * (H - PAD.t - PAD.b));
   const gradId = `pc-${chart.title.replace(/\W/g, '')}`;
@@ -85,7 +86,7 @@ export default function PriceChart({ chart }) {
         <b>{chart.title}</b>
         <span className={up ? 'up' : 'down'}>
           {fmt(value)} {chart.currency} · {up ? '+' : ''}
-          {change.toFixed(2)}%
+          {isIndex ? `${Math.round(change)} pts` : `${change.toFixed(2)}%`}
         </span>
       </figcaption>
       <p className="pc-when">{shown ? stamp(shown.t) : 'Latest · touch the chart to inspect'}</p>
@@ -136,8 +137,8 @@ export default function PriceChart({ chart }) {
         <text x={W - PAD.r} y={H - 6} className="pc-axis" textAnchor="end">{day(pts[pts.length - 1].t)}</text>
       </svg>
       <p className="pc-legend">
-        <span className="lg-price">price</span>
-        <span className="lg-s20">SMA20</span>
+        <span className="lg-price">{isIndex ? 'value' : 'price'}</span>
+        {pts.some((p) => Number.isFinite(p.s20)) && <span className="lg-s20">SMA20</span>}
         {pts.some((p) => Number.isFinite(p.s50)) && <span className="lg-s50">SMA50</span>}
       </p>
     </figure>

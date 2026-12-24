@@ -25,6 +25,7 @@ const SPECS = [
   ['Technicals', 'Trend, RSI, MACD, SMA 20/50/200, Bollinger, ATR'],
   ['Risk', 'Position size · risk:reward · ATR stop levels'],
   ['Business', 'ROI · CAGR · NPV · IRR · break-even · margin'],
+  ['Sentiment', 'Fear & Greed · BTC dominance · trending coins'],
   ['Currencies', 'Daily reference rates, including IDR'],
   ['Economy', 'World Bank data by country: GDP, inflation, rates'],
   ['Desk', 'Watchlist · portfolio in rupiah · price alerts'],
