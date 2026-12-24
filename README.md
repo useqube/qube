@@ -28,8 +28,15 @@
 
 ---
 
+## What's new
+
+**Market scanner** (December 2026). Scans the 60 most liquid coins at once for setups: trend up or down, oversold or overbought, breakouts and volume spikes. Open it from Generators, ask QUBE "which coins are oversold?", or check **Top setups** on the dashboard. Every match has a **Plan →** button that builds the full trade plan.
+
+---
+
 ## Contents
 
+- [What's new](#whats-new)
 - [What it does](#what-it-does)
 - [Screens](#screens)
   - [Home: the 3D story](#home-the-3d-story)
