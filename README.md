@@ -10,6 +10,13 @@
 </p>
 
 <p align="center">
+  <a href="https://useqube.org"><b>useqube.org</b></a> ·
+  <a href="https://useqube.org/dashboard">Dashboard</a> ·
+  <a href="https://useqube.org/status">Live status</a> ·
+  <a href="https://x.com/useqube">X @useqube</a>
+</p>
+
+<p align="center">
   <img src="docs/screens/hero.png" alt="QUBE home page with the 3D cube, network and conveyor belts" />
 </p>
 
