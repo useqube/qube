@@ -257,7 +257,7 @@ const TOOLS = [
     description: 'Current weather and a 4-day forecast for a place. Use for any question about weather, temperature or rain.',
     parameters: {
       type: 'object',
-      properties: { location: { type: 'string', description: 'City or place name, e.g. "Jakarta" or "Bandung, Indonesia".' } },
+      properties: { location: { type: 'string', description: 'City or place name, e.g. "London" or "Austin, Texas".' } },
       required: ['location'],
     },
     run: getWeather,
@@ -357,12 +357,12 @@ const TOOLS = [
   {
     name: 'fx_rate',
     description:
-      'Currency exchange reference rate, e.g. USD/IDR or EUR/USD, optionally with the change over the last N days and a chart. Reference rates, not live dealing quotes.',
+      'Currency exchange reference rate, e.g. EUR/USD or USD/JPY, optionally with the change over the last N days and a chart. Reference rates, not live dealing quotes.',
     parameters: {
       type: 'object',
       properties: {
         base: { type: 'string', description: 'Base currency code, e.g. USD.' },
-        quote: { type: 'string', description: 'Quote currency code, e.g. IDR.' },
+        quote: { type: 'string', description: 'Quote currency code, e.g. USD.' },
         days: { type: 'number', description: 'Optional history window in days (e.g. 30, 90, 365).' },
       },
       required: ['base', 'quote'],
@@ -377,7 +377,7 @@ const TOOLS = [
     parameters: {
       type: 'object',
       properties: {
-        country: { type: 'string', description: 'ISO country code, e.g. ID (Indonesia), US, SG, CN.' },
+        country: { type: 'string', description: 'ISO country code, e.g. US, GB, DE, JP, CN.' },
         indicator: { type: 'string', enum: MACRO_INDICATORS },
       },
       required: ['country', 'indicator'],
@@ -427,7 +427,7 @@ Rates are in percent (10 means 10%). Always use this instead of doing the maths 
         interval: { type: 'string', enum: ['1h', '4h', '1d', '1w'], description: 'Default 1d.' },
         side: { type: 'string', enum: ['auto', 'long', 'short'], description: 'Default auto (follows the trend check).' },
         account: { type: 'number', description: 'Optional account size, for position sizing.' },
-        account_currency: { type: 'string', enum: ['USD', 'IDR'], description: 'Currency of the account. Default USD.' },
+        
         risk_percent: { type: 'number', description: 'Risk per trade in percent. Default 1.' },
       },
       required: ['asset', 'symbol'],
@@ -438,7 +438,7 @@ Rates are in percent (10 means 10%). Always use this instead of doing the maths 
   {
     name: 'generate_market_brief',
     description:
-      'Generates a crypto market brief from live Binance data: mood (risk-on/off), breadth, majors with 24h/7d change, RSI and trend, top gainers and losers among liquid coins, and USD/IDR. Use for "how is the market today", morning brief, market overview.',
+      'Generates a crypto market brief from live Binance data: mood (risk-on/off), breadth, majors with 24h/7d change, RSI and trend, top gainers and losers among liquid coins. Use for "how is the market today", morning brief, market overview.',
     parameters: {
       type: 'object',
       properties: {
@@ -463,7 +463,7 @@ Rates are in percent (10 means 10%). Always use this instead of doing the maths 
         months: { type: 'number', description: 'Projection length, 1–36. Default 12.' },
         investment: { type: 'number', description: 'Initial investment (equipment, setup). Default 0.' },
         tax_percent: { type: 'number', description: 'Tax on profit, percent. Default 0.' },
-        currency: { type: 'string', description: 'Currency code, default IDR.' },
+        currency: { type: 'string', description: 'Currency code, default USD.' },
       },
       required: ['price', 'unit_cost', 'fixed_costs', 'units'],
     },

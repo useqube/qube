@@ -16,15 +16,14 @@ export const GENERATORS = [
       { key: 'symbol', label: 'Symbol', type: 'text', def: 'BTC', placeholder: 'BTC, ETH, SOL, AAPL…' },
       { key: 'interval', label: 'Timeframe', type: 'seg', options: [['1h', '1H'], ['4h', '4H'], ['1d', '1D'], ['1w', '1W']], def: '1d' },
       { key: 'side', label: 'Direction', type: 'seg', options: [['auto', 'Auto'], ['long', 'Long'], ['short', 'Short']], def: 'auto' },
-      { key: 'account', label: 'Account size', type: 'num', def: '', placeholder: 'optional, e.g. 10.000.000' },
-      { key: 'account_currency', label: 'Account currency', type: 'seg', options: [['IDR', 'IDR'], ['USD', 'USD']], def: 'IDR' },
+      { key: 'account', label: 'Account size (USD)', type: 'num', def: '', placeholder: 'optional, e.g. 10,000' },
       { key: 'risk_percent', label: 'Risk per trade (%)', type: 'num', def: '1' },
     ],
   },
   {
     id: 'market_brief',
     title: 'Market brief',
-    desc: 'Today’s crypto market in one card: mood, breadth, majors, top movers and USD/IDR.',
+    desc: 'Today’s crypto market in one card: mood, breadth, majors and top movers.',
     fields: [{ key: 'coins', label: 'Coins to feature', type: 'text', def: 'BTC, ETH, SOL, BNB, XRP', placeholder: 'up to 8, comma separated' }],
   },
   {
@@ -32,21 +31,21 @@ export const GENERATORS = [
     title: 'Business plan',
     desc: 'Unit economics, break-even, month-by-month profit and payback for your business idea.',
     fields: [
-      { key: 'price', label: 'Price per unit', type: 'num', def: '', placeholder: 'e.g. 25.000', required: true },
-      { key: 'unit_cost', label: 'Cost per unit', type: 'num', def: '', placeholder: 'e.g. 11.000', required: true },
+      { key: 'price', label: 'Price per unit', type: 'num', def: '', placeholder: 'e.g. 25', required: true },
+      { key: 'unit_cost', label: 'Cost per unit', type: 'num', def: '', placeholder: 'e.g. 11', required: true },
       { key: 'fixed_costs', label: 'Fixed costs / month', type: 'num', def: '', placeholder: 'rent, salaries…', required: true },
       { key: 'units', label: 'Units sold, month 1', type: 'num', def: '', placeholder: 'your estimate', required: true },
       { key: 'growth_percent', label: 'Growth / month (%)', type: 'num', def: '', placeholder: '0 if unsure' },
       { key: 'months', label: 'Months', type: 'num', def: '12' },
       { key: 'investment', label: 'Initial investment', type: 'num', def: '', placeholder: '0 if none' },
-      { key: 'currency', label: 'Currency', type: 'seg', options: [['IDR', 'IDR'], ['USD', 'USD']], def: 'IDR' },
+      { key: 'currency', label: 'Currency', type: 'seg', options: [['USD', 'USD'], ['EUR', 'EUR'], ['GBP', 'GBP']], def: 'USD' },
     ],
   },
 ];
 
 const STORE = 'qube-generators-v1';
 
-// Accepts "10.000.000" (Indonesian thousands), "10,000,000", "1,5" and "1.5".
+// Accepts "10.000.000" (dot thousands), "10,000,000", "1,5" and "1.5".
 export function parseNum(raw) {
   let s = String(raw ?? '').trim().replace(/\s|rp/gi, '');
   if (!s) return undefined;

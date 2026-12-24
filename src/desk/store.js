@@ -14,7 +14,7 @@ const DEFAULT = {
   ],
   holdings: [],
   alerts: [],
-  display: 'IDR',
+  display: 'USD',
 };
 
 function load() {

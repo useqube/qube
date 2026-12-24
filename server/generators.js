@@ -109,12 +109,8 @@ export async function tradePlan({
   if (account !== undefined && account !== null && account !== '') {
     const acc = num(account, 'account', { min: 0 });
     const rp = num(risk_percent, 'risk_percent', { min: 0, fallback: 1 });
-    const accCur = String(account_currency).toUpperCase() === 'IDR' ? 'IDR' : 'USD';
-    let rate = 1;
-    if (accCur === 'IDR' && cur === 'USD') {
-      rate = await usdToIdr();
-      if (!rate) throw new Error('could not load the USD/IDR rate to convert the account');
-    }
+    const accCur = 'USD';
+    const rate = 1;
     const riskAmt = (acc * rp) / 100;
     const units = riskAmt / rate / risk;
     const notional = units * entry * rate;
@@ -126,7 +122,6 @@ export async function tradePlan({
       ['Profit at target 1', money(riskAmt * 1.5, accCur)],
       ['Profit at target 2', money(riskAmt * 3, accCur)]
     );
-    if (accCur === 'IDR' && cur === 'USD') sizing.push(['USD/IDR used', fmt(rate, 0)]);
     if (notional > acc) notes.push('The position is larger than the account: it would need leverage. Lower the risk % or use a wider-timeframe plan.');
   }
 
@@ -223,9 +218,9 @@ async function buildBrief({ coins } = {}) {
     .map((c) => `${c}USDT`);
 
   const sentiment = getSentiment().catch(() => null);
-  const [all, idr, ...daily] = await Promise.all([
+  const idr = null;
+  const [all, ...daily] = await Promise.all([
     getJSON(`${BINANCE}/ticker/24hr?type=MINI`, { timeout: 25_000 }),
-    usdToIdr(),
     ...list.map((s) =>
       getJSON(`${BINANCE}/klines?symbol=${s}&interval=1d&limit=60`)
         .then((rows) => rows.map((r) => +r[4]))
@@ -274,20 +269,19 @@ async function buildBrief({ coins } = {}) {
 
   const btc = majors.find((x) => x.coin === 'BTC') || majors[0];
   const fg = (await sentiment)?.fearGreed?.now;
-  const rp = (usd) => (idr ? ` · Rp ${fmt(Math.round(usd * idr), 0)}` : '');
+  const rp = () => '';
 
   const out = done({
     generator: 'market_brief',
     title: 'Crypto market brief',
     subtitle: `${new Date().toISOString().replace('T', ' ').slice(0, 16)} UTC · last 24 hours`,
     time: new Date().toISOString(),
-    source: 'Binance public market data · Frankfurter (USD/IDR)',
+    source: 'Binance public market data',
     badge: { text: `${mood} · ${breadth.toFixed(0)}% of liquid coins up`, tone },
     headline: [
       { label: btc.coin, value: fmt(btc.last), tone: btc.d1 >= 0 ? 'up' : 'down', sub: pct(btc.d1) },
       { label: 'Majors avg 24h', value: pct(avg), tone: avg >= 0 ? 'up' : 'down' },
       { label: 'Breadth', value: `${up}/${withChange.length}`, sub: 'coins up' },
-      { label: 'USD/IDR', value: idr ? fmt(idr, 0) : 'n/a' },
     ],
     bars: {
       title: '7-day change',
@@ -338,7 +332,7 @@ export async function businessPlan({
   months = 12,
   investment = 0,
   tax_percent = 0,
-  currency = 'IDR',
+  currency = 'USD',
 }) {
   const P = num(price, 'price', { min: 0 });
   const V = num(unit_cost, 'unit_cost', { min: 0 });
@@ -348,7 +342,7 @@ export async function businessPlan({
   const n = Math.min(36, Math.max(1, Math.round(num(months, 'months', { fallback: 12 }))));
   const I = num(investment, 'investment', { min: 0, fallback: 0 });
   const tax = num(tax_percent, 'tax_percent', { min: 0, fallback: 0 }) / 100;
-  const cur = String(currency || 'IDR').toUpperCase().slice(0, 3);
+  const cur = String(currency || 'USD').toUpperCase().slice(0, 3);
   if (P <= V) return 'The price must be higher than the cost per unit, otherwise every sale loses money.';
 
   const cm = P - V;

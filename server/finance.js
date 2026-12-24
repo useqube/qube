@@ -2,7 +2,7 @@
 // Prices and indicators are fetched and computed here in code; the model only explains them.
 //
 // Sources: Binance public market data (crypto, no key), Twelve Data (US stocks, free key,
-// personal use only), Frankfurter (FX incl. IDR, no key), World Bank (macro, no key).
+// personal use only), Frankfurter (FX reference rates, no key), World Bank (macro, no key).
 
 const TIMEOUT = 15_000;
 
@@ -158,7 +158,7 @@ const TD_INTERVAL = { '1h': '1h', '4h': '4h', '1d': '1day', '1w': '1week' };
 export function stockGuard(symbol) {
   const s = String(symbol || '').trim().toUpperCase();
   if (/\.(JK|JKT|IDX)$/.test(s) || /^IDX:/.test(s)) {
-    return 'Indonesian (IDX) stock data is not available from any free data source this assistant can use. Suggest checking the IDX website or a broker app, or use web_search for recent news about the company.';
+    return 'This exchange is not covered: QUBE has US stocks only. Suggest checking the exchange website or a broker app, or use web_search for recent news about the company.';
   }
   if (!process.env.TWELVE_DATA_API_KEY) {
     return 'Stock data is not set up: the site owner needs to add a free TWELVE_DATA_API_KEY (twelvedata.com) to .env. Crypto, FX and macro data still work.';
@@ -284,16 +284,15 @@ Price ${fmt(+q.close)} ${q.currency}, change ${fmt(+q.change)} (${pct(+q.percent
     return `Could not load ${sym} from Binance (${e.message}). Check the coin symbol, e.g. BTC, ETH or SOL.`;
   }
   const usd = sym.endsWith('USDT') || sym.endsWith('USDC');
-  const idr = usd ? await usdToIdr() : null;
   return [
     `${sym} · 24h ticker · source: Binance public market data`,
-    `Last ${fmt(+t.lastPrice)}${usd ? ' USD' : ''}${idr ? ` (≈ Rp ${fmt(+t.lastPrice * idr, 0)} at the USD/IDR reference rate ${fmt(idr, 0)})` : ''}`,
+    `Last ${fmt(+t.lastPrice)}${usd ? ' USD' : ''}`,
     `24h change ${fmt(+t.priceChange)} (${pct(+t.priceChangePercent)}), high ${fmt(+t.highPrice)}, low ${fmt(+t.lowPrice)}`,
     `24h volume ${fmt(+t.volume, 0)} ${sym.replace(/USDT$|USDC$/, '')} ≈ ${fmt(+t.quoteVolume, 0)} ${usd ? 'USD' : 'quote'}`,
   ].join('\n');
 }
 
-export async function fxRate({ base = 'USD', quote = 'IDR', days = 0 }) {
+export async function fxRate({ base = 'EUR', quote = 'USD', days = 0 }) {
   const b = String(base).toUpperCase().slice(0, 3);
   const q = String(quote).toUpperCase().slice(0, 3);
   const latest = await getJSON(`${FRANKFURTER}/rate/${b}/${q}`);

@@ -128,7 +128,7 @@ function Watchlist({ active, onAsk, onPlan, onAlert }) {
                 <Spark data={p?.spark} up={up} />
                 <span className="watch-price">
                   <b>{p?.price != null ? fmtPrice(p.price) : '—'}</b>
-                  <span>{p?.price != null && idr && p.currency === 'USD' ? fmtMoney(p.price * idr, 'IDR') : ''}</span>
+                  <span>{p?.price != null ? p.currency || 'USD' : ''}</span>
                 </span>
                 <span className={`chip ${p?.change == null ? '' : up ? 'up' : 'down'}`}>{fmtPct(p?.change)}</span>
               </button>
@@ -148,7 +148,7 @@ function Watchlist({ active, onAsk, onPlan, onAlert }) {
           );
         })}
       </ul>
-      <p className="desk-foot">Crypto: Binance · US stocks: Twelve Data (refreshed every minute) · IDR at the reference rate {idr ? Math.round(idr).toLocaleString('id-ID') : '—'}</p>
+      <p className="desk-foot">Crypto: Binance · US stocks: Twelve Data (refreshed every minute) · prices in USD</p>
     </>
   );
 }
@@ -157,7 +157,7 @@ function Watchlist({ active, onAsk, onPlan, onAlert }) {
 
 function Portfolio({ active, onAsk }) {
   const desk = useDesk();
-  const cur = desk.display;
+  const cur = 'USD';
   const items = useMemo(() => {
     const seen = new Map();
     desk.holdings.forEach((h) => seen.set(itemKey(h), { asset: h.asset, symbol: h.symbol }));
@@ -167,7 +167,6 @@ function Portfolio({ active, onAsk }) {
   const idr = prices.usdIdr;
   const [qty, setQty] = useState('');
   const [cost, setCost] = useState('');
-  const [costCur, setCostCur] = useState('USD');
   const [err, setErr] = useState('');
 
   // Everything is computed in USD (shared maths in store.js), then shown in the display currency.
@@ -184,9 +183,9 @@ function Portfolio({ active, onAsk }) {
       `My portfolio (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC), values in USD:`,
       ...rows.map(
         (r) =>
-          `- ${r.h.symbol} (${r.h.asset}): ${r.h.qty} units, bought at ${r.h.cost} ${r.h.costCurrency}${r.h.costCurrency === 'IDR' && idr ? ` (= ${fmtPrice(r.h.cost / idr)} USD per unit at USD/IDR ${Math.round(idr)})` : ''}, cost basis ${fmtMoney(r.basis, 'USD')}, now ${fmtPrice(r.p?.price)} USD, value ${fmtMoney(r.value, 'USD')}, P/L ${fmtPct(r.plPct)}, ${total ? ((r.value / total) * 100).toFixed(1) : 0}% of total`
+          `- ${r.h.symbol} (${r.h.asset}): ${r.h.qty} units, bought at ${r.h.cost} ${r.h.costCurrency}, cost basis ${fmtMoney(r.basis, 'USD')}, now ${fmtPrice(r.p?.price)} USD, value ${fmtMoney(r.value, 'USD')}, P/L ${fmtPct(r.plPct)}, ${total ? ((r.value / total) * 100).toFixed(1) : 0}% of total`
       ),
-      `All values and P/L above are already computed; use them as given. Total value ${fmtMoney(total, 'USD')} (${fmtMoney(total * (idr || 0), 'IDR')}), total P/L ${fmtMoney(pl, 'USD')} (${fmtPct(basis ? (pl / basis) * 100 : null)}), 24h change ${fmtMoney(day, 'USD')}.`,
+      `All values and P/L above are already computed; use them as given. Total value ${fmtMoney(total, 'USD')}, total P/L ${fmtMoney(pl, 'USD')} (${fmtPct(basis ? (pl / basis) * 100 : null)}), 24h change ${fmtMoney(day, 'USD')}.`,
     ].join('\n');
 
   return (
@@ -197,9 +196,6 @@ function Portfolio({ active, onAsk }) {
         text="What you own, what it is worth now, and how it is split."
         prices={prices}
         screen={ready ? { parts: rows.map((r) => r.value) } : undefined}
-        extra={
-          <Seg value={cur} options={[['IDR', 'IDR'], ['USD', 'USD']]} onChange={(v) => setDesk(() => ({ display: v }))} label="Display currency" />
-        }
       />
 
       {rows.length > 0 && (
@@ -280,15 +276,14 @@ function Portfolio({ active, onAsk }) {
           if (!q || q <= 0 || Number.isNaN(q)) return setErr('Enter how many units you own.'), false;
           if (cst == null || Number.isNaN(cst) || cst < 0) return setErr('Enter the price you paid per unit.'), false;
           setErr('');
-          setDesk((d) => ({ holdings: [...d.holdings, { id: uid(), ...item, qty: q, cost: cst, costCurrency: costCur }] }));
+          setDesk((d) => ({ holdings: [...d.holdings, { id: uid(), ...item, qty: q, cost: cst, costCurrency: 'USD' }] }));
           setQty('');
           setCost('');
         }}
       >
-        <input value={qty} onChange={(e) => setQty(e.target.value)} placeholder="Amount, e.g. 0,25" inputMode="decimal" aria-label="Amount" />
+        <input value={qty} onChange={(e) => setQty(e.target.value)} placeholder="Amount, e.g. 0.25" inputMode="decimal" aria-label="Amount" />
         <span className="desk-cost">
-          <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Buy price / unit" inputMode="decimal" aria-label="Buy price per unit" />
-          <Seg value={costCur} options={[['USD', 'USD'], ['IDR', 'IDR']]} onChange={setCostCur} label="Buy price currency" />
+          <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Buy price / unit (USD)" inputMode="decimal" aria-label="Buy price per unit in USD" />
         </span>
       </AddSymbol>
       {err && <p className="msg-error">{err}</p>}
@@ -298,7 +293,7 @@ function Portfolio({ active, onAsk }) {
           Ask QUBE to review my portfolio →
         </button>
       )}
-      <p className="desk-foot">Stored only in this browser. Buy prices in IDR are converted at today’s reference rate. Information, not financial advice.</p>
+      <p className="desk-foot">Stored only in this browser. Values in USD. Information, not financial advice.</p>
     </>
   );
 }

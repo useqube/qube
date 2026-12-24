@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 // The cube is only a visual. Its four layers (top to bottom, same order as LAYERS in
 // CubeScene.js) illustrate how the assistant answers a question.
 const LAYER_INFO = [
-  { name: 'Your question', text: 'Ask in plain Indonesian or English, like you would ask an analyst.' },
+  { name: 'Your question', text: 'Ask in plain language, like you would ask an analyst.' },
   { name: 'Live tools', text: 'Live tools fetch prices, charts, currencies, macro data and news, and do the maths.' },
   { name: 'Reasoning core', text: 'AI models read the numbers and explain them. If one model is busy, another takes over.' },
   { name: 'Real data', text: 'Only real sources: Binance, Twelve Data, Frankfurter, World Bank and the web.' },
@@ -27,22 +27,21 @@ const SPECS = [
   ['Risk', 'Position size · risk:reward · ATR stop levels'],
   ['Business', 'ROI · CAGR · NPV · IRR · break-even · margin'],
   ['Sentiment', 'Fear & Greed · BTC dominance · trending coins'],
-  ['Currencies', 'Daily reference rates, including IDR'],
+  ['Currencies', 'Daily reference rates for major currencies'],
   ['Economy', 'World Bank data by country: GDP, inflation, rates'],
-  ['Desk', 'Watchlist · portfolio in rupiah · price alerts'],
-  ['Languages', 'Indonesian · English'],
+  ['Desk', 'Watchlist · portfolio · price alerts'],
 ];
 
 // Example questions in the "Try it" section; clicking one opens the assistant and asks it.
 const EXAMPLES = [
   'Analyze BTC on the daily chart: trend, RSI and key levels.',
   'Compare NVDA and AAPL: trend, momentum and volatility.',
-  'Account Rp10 million, 2% risk. Entry 45,600, stop 44,000. What position size?',
-  'How has USD/IDR moved over the last 90 days?',
+  'Account $10,000, 2% risk. Entry 45,600, stop 44,000. What position size?',
+  'How has EUR/USD moved over the last 90 days?',
 ];
 
 const DESK_ITEMS = [
-  { id: 'watchlist', title: 'Watchlist', desc: 'Your coins and US stocks with live prices, rupiah values and 48-hour trend lines.' },
+  { id: 'watchlist', title: 'Watchlist', desc: 'Your coins and US stocks with live prices and 48-hour trend lines.' },
   { id: 'portfolio', title: 'Portfolio', desc: 'What you own, what it is worth now, profit and loss, and how it is split.' },
   { id: 'alerts', title: 'Price alerts', desc: 'A sound, a pop-up and a notification when a price crosses your level.' },
 ];
@@ -444,7 +443,7 @@ export default function App() {
                 </div>
               ))}
             </dl>
-            <p className="fineprint">Information, not financial advice. Indonesian (IDX) stocks are not available yet.</p>
+            <p className="fineprint">Information, not financial advice.</p>
           </div>
         </section>
 

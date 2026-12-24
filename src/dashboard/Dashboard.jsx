@@ -116,10 +116,11 @@ export default function Dashboard() {
   const [q, setQ] = useState('');
 
   const idr = prices.usdIdr || brief.data?.usdIdr;
-  const cur = desk.display;
+  const cur = 'USD';
   const pf = computePortfolio(desk.holdings, prices.byKey, idr);
   const b = brief.data;
   const btc = b?.majors?.find((m) => m.coin === 'BTC');
+  const eth = b?.majors?.find((m) => m.coin === 'ETH');
   const active = desk.alerts.filter((a) => a.status === 'active');
   const nearest = active
     .map((a) => {
@@ -204,9 +205,9 @@ export default function Dashboard() {
                     <span className="dcard-sub">of liquid coins</span>
                   </div>
                   <div>
-                    <span className="gen-tile-label">USD / IDR</span>
-                    <b className="dcard-big">{idr ? Math.round(idr).toLocaleString('id-ID') : '—'}</b>
-                    <span className="dcard-sub">reference rate</span>
+                    <span className="gen-tile-label">Ethereum</span>
+                    <b className="dcard-big">${fmtPrice(eth?.last)}</b>
+                    <Chip v={eth?.d1} />
                   </div>
                 </div>
                 {open.market && (
@@ -271,7 +272,7 @@ export default function Dashboard() {
             machine={<Machine kind="portfolio" scale={0.3} screen={pf.ready ? { parts: pf.rows.map((r) => r.value) } : undefined} />}
             action={<button className="dcard-more" onClick={() => openDesk('portfolio')}>{desk.holdings.length ? 'Manage' : 'Add'}</button>}
           >
-            {!desk.holdings.length && <p className="dcard-empty">Add what you own to see its value in rupiah, profit and loss.</p>}
+            {!desk.holdings.length && <p className="dcard-empty">Add what you own to see its value, profit and loss.</p>}
             {desk.holdings.length > 0 && (
               <>
                 <span className="gen-tile-label">Total value</span>
@@ -401,13 +402,8 @@ export default function Dashboard() {
         </div>
 
         <p className="dash-foot">
-          Live data: Binance (crypto), Twelve Data (US stocks), Frankfurter (USD/IDR). Your watchlist, portfolio and alerts are stored only in this
+          Live data: Binance (crypto), Twelve Data (US stocks), CoinGecko and alternative.me (sentiment). Your watchlist, portfolio and alerts are stored only in this
           browser. Information, not financial advice.
-          {cur && (
-            <button className="dcard-more" onClick={() => setDesk(() => ({ display: cur === 'IDR' ? 'USD' : 'IDR' }))}>
-              Show values in {cur === 'IDR' ? 'USD' : 'IDR'}
-            </button>
-          )}
         </p>
       </main>
 

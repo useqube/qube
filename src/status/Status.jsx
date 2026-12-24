@@ -128,7 +128,7 @@ export default function Status() {
                   </span>
                 ))}
                 <small>
-                  Sources: Binance (crypto), Twelve Data (US stocks) · USD/IDR {prices.usdIdr?.toLocaleString('en-US')} (Frankfurter) · {time(prices.time)}
+                  Sources: Binance (crypto), Twelve Data (US stocks) · {time(prices.time)}
                 </small>
               </span>
             )}

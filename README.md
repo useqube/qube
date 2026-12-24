@@ -44,9 +44,9 @@
 
 | | |
 |---|---|
-| **Ask QUBE** | Chat assistant with live tools: crypto and US stock prices, technical analysis (RSI, MACD, moving averages, ATR), FX, World Bank macro data, web search and exact finance maths. Answers in Indonesian or English. |
+| **Ask QUBE** | Chat assistant with live tools: crypto and US stock prices, technical analysis (RSI, MACD, moving averages, ATR), FX, World Bank macro data, web search and exact finance maths. |
 | **Generators** | Machines that build finished outputs from live data: a **trade plan**, a **market brief** and a **business plan**. Computed in code, no AI quota used. |
-| **Desk** | **Watchlist** with 48-hour trend lines, **portfolio** in rupiah or dollars, and **price alerts** with sound, pop-up and browser notification. |
+| **Desk** | **Watchlist** with 48-hour trend lines, **portfolio** with value and profit/loss, and **price alerts** with sound, pop-up and browser notification. |
 | **Sentiment** | Crypto Fear & Greed Index with a gauge and 30-day chart, BTC dominance, total market cap and trending coins. |
 | **Dashboard** | One screen at `/dashboard` with the market, sentiment, your portfolio, watchlist, alerts and the biggest moves of the day. |
 
@@ -80,8 +80,8 @@ Each generator is its own 3D machine. Fill in a few inputs, the machine runs, an
 
 | Generator | What you get |
 |---|---|
-| **Trade plan** | Direction from a 5-signal trend check, entry and better-entry zone, ATR/structure stop, targets at 1:1.5 and 1:3, position size for your account (IDR or USD), chart with the levels. |
-| **Market brief** | Risk-on / risk-off mood, breadth, majors with 24h and 7d change, top gainers and losers, USD/IDR. |
+| **Trade plan** | Direction from a 5-signal trend check, entry and better-entry zone, ATR/structure stop, targets at 1:1.5 and 1:3, position size for your account, chart with the levels. |
+| **Market brief** | Risk-on / risk-off mood, breadth, majors with 24h and 7d change, top gainers and losers. |
 | **Business plan** | Unit economics, break-even, month-by-month profit, payback month and cash curve, from your own numbers. |
 
 ### Desk: watchlist, portfolio, alerts
@@ -235,6 +235,6 @@ npm run deploy
 
 Binance public market data (crypto) · Twelve Data (US stocks) · Frankfurter (FX reference rates) · World Bank (macro) · Fear & Greed Index by alternative.me · CoinGecko (market cap, dominance, trending) · Open-Meteo (weather) · Wikipedia · Tavily (web search) · Jina Reader (reading links).
 
-The free plans of Twelve Data and Open-Meteo are for personal / non-commercial use. Check each provider's terms before running QUBE commercially. Indonesian (IDX) stocks are not available from any free source.
+The free plans of Twelve Data and Open-Meteo are for personal / non-commercial use. Check each provider's terms before running QUBE commercially.
 
 **Information, not financial advice.**
