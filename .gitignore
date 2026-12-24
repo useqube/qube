@@ -12,3 +12,4 @@ coding-agent
 .DS_Store
 Thumbs.db
 .vscode
+.wrangler

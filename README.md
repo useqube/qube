@@ -28,6 +28,7 @@
 - [How it works](#how-it-works)
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
+- [Deploy (Cloudflare Workers)](#deploy-cloudflare-workers)
 - [Data sources](#data-sources)
 
 ---
@@ -130,6 +131,9 @@ qube/
 ├── public/                    # logo, favicons, og-image, manifest
 ├── brand/                     # logo and avatar renders (+ the pages that render them)
 ├── docs/screens/              # screenshots used in this README
+├── wrangler.jsonc             # Cloudflare Worker config: domain, rate limits, assets
+├── worker/
+│   └── index.js               # production entry: website + API on Cloudflare Workers
 ├── scripts/
 │   └── dev.mjs                # runs the website and the API together
 ├── server/                    # QUBE API (Node, no framework)
@@ -204,6 +208,19 @@ At least one AI key is required. Crypto (Binance), FX (Frankfurter), macro data 
 | `npm run web` | website only (Vite) |
 | `npm run api` | API only |
 | `npm run build` | production build into `dist/` |
+| `npm run deploy` | build and deploy to Cloudflare Workers |
+
+---
+
+## Deploy (Cloudflare Workers)
+
+Live at **https://useqube.org**. One Worker (`worker/index.js`) serves the built website from `dist/` and the same API as `server/`. `wrangler.jsonc` sets the custom domain, a per-visitor rate limit on `/api/*` and single-page routing for `/dashboard`.
+
+```bash
+npx wrangler login
+npx wrangler secret put GROQ_API_KEY   # repeat for each key you use
+npm run deploy
+```
 
 ---
 
