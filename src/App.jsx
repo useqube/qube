@@ -8,6 +8,7 @@ import Machine from './chat/Machine.jsx';
 import { GENERATORS } from './chat/Generators.jsx';
 import { AlertWatcher, Toasts } from './desk/AlertWatcher.jsx';
 import { fetchPrices } from './desk/store.js';
+import { SOCIAL, SocialIcon, SocialIcons } from './Social.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -316,6 +317,7 @@ export default function App() {
           <a href="/dashboard" className="nav-dash">Dashboard</a>
         </nav>
         <div className="topbar-right">
+          <SocialIcons className="topbar-social" />
           <button className="btn btn-primary btn-sm" onClick={openChat}>Ask QUBE</button>
           <button
             className={`menu-btn ${menuOpen ? 'is-open' : ''}`}
@@ -350,6 +352,14 @@ export default function App() {
         <button className="btn btn-primary mobile-menu-ask" onClick={openChat} tabIndex={menuOpen ? 0 : -1}>
           Ask QUBE →
         </button>
+        <div className="mobile-social">
+          {SOCIAL.map((s) => (
+            <a key={s.id} href={s.href} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
+              <SocialIcon path={s.path} size={17} />
+              {s.short}
+            </a>
+          ))}
+        </div>
         <p className="fineprint">Information, not financial advice.</p>
       </div>
 
@@ -559,6 +569,15 @@ export default function App() {
             <a href="#specs">Features</a>
             <a href="#generators">Generators</a>
             <a href="#try-it">Try it</a>
+          </div>
+          <div>
+            <h3>Follow</h3>
+            {SOCIAL.map((s) => (
+              <a key={s.id} href={s.href} target="_blank" rel="noreferrer" className="footer-social">
+                <SocialIcon path={s.path} size={14} />
+                {s.short} · {s.handle}
+              </a>
+            ))}
           </div>
         </div>
         <div className="footer-bottom">

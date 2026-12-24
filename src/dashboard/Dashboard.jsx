@@ -6,6 +6,7 @@ import { GENERATORS } from '../chat/Generators.jsx';
 import { AlertWatcher, Toasts } from '../desk/AlertWatcher.jsx';
 import { COLORS } from '../desk/Desk.jsx';
 import Gauge, { fgTone } from './Gauge.jsx';
+import { SocialIcons } from '../Social.jsx';
 import { computePortfolio, fmtMoney, fmtPct, fmtPrice, inCurrency, itemKey, setDesk, useDesk, usePrices } from '../desk/store.js';
 
 // The dashboard (/dashboard): one screen with what a returning user needs every day.
@@ -143,7 +144,10 @@ export default function Dashboard() {
           <a href="/">Home</a>
           <a href="/dashboard" aria-current="page">Dashboard</a>
         </nav>
-        <button className="btn btn-primary btn-sm" onClick={openChat}>Ask QUBE</button>
+        <div className="topbar-right">
+          <SocialIcons />
+          <button className="btn btn-primary btn-sm" onClick={openChat}>Ask QUBE</button>
+        </div>
       </header>
 
       <main className="dash-main">
