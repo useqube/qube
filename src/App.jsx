@@ -9,6 +9,7 @@ import { GENERATORS } from './chat/Generators.jsx';
 import { AlertWatcher, Toasts } from './desk/AlertWatcher.jsx';
 import { fetchPrices } from './desk/store.js';
 import { SOCIAL, SocialIcon, SocialIcons } from './Social.jsx';
+import { TokenCA, TokenChip } from './Token.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -316,6 +317,7 @@ export default function App() {
           <a href="/dashboard" className="nav-dash">Dashboard</a>
         </nav>
         <div className="topbar-right">
+          <TokenChip />
           <SocialIcons className="topbar-social" />
           <button className="btn btn-primary btn-sm" onClick={openChat}>Ask QUBE</button>
           <button
@@ -351,6 +353,7 @@ export default function App() {
         <button className="btn btn-primary mobile-menu-ask" onClick={openChat} tabIndex={menuOpen ? 0 : -1}>
           Ask QUBE →
         </button>
+        <TokenCA className="menu-token" compact />
         <div className="mobile-social">
           {SOCIAL.map((s) => (
             <a key={s.id} href={s.href} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
@@ -580,6 +583,7 @@ export default function App() {
             ))}
           </div>
         </div>
+        <TokenCA className="footer-token" />
         <div className="footer-bottom">
           <span>© 2026 QUBE</span>
           <span>Three.js · GSAP · Lenis</span>

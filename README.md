@@ -17,6 +17,12 @@
 </p>
 
 <p align="center">
+  <b>$QUBE</b> on Base · CA <code>0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc</code><br />
+  <a href="https://basescan.org/token/0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc">Basescan</a> ·
+  <a href="https://clanker.world/clanker/0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc">Clanker</a>
+</p>
+
+<p align="center">
   <img src="docs/screens/hero.png" alt="QUBE home page with the 3D cube, network and conveyor belts" />
 </p>
 
@@ -36,6 +42,7 @@
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
 - [Deploy](#deploy)
+- [$QUBE token](#qube-token)
 - [Data sources](#data-sources)
 
 ---
@@ -238,6 +245,18 @@ railway up
 npx wrangler login
 npm run deploy
 ```
+
+---
+
+## $QUBE token
+
+| | |
+|---|---|
+| Chain | Base |
+| Contract address | `0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc` |
+| Links | [Basescan](https://basescan.org/token/0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc) · [Clanker](https://clanker.world/clanker/0x5A600ad540DDD9Abee265E65Ba99D071C83ACccc) |
+
+Always check the contract address against this README or useqube.org before you trade. Not financial advice.
 
 ---
 

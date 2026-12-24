@@ -7,6 +7,7 @@ import { AlertWatcher, Toasts } from '../desk/AlertWatcher.jsx';
 import { COLORS } from '../desk/Desk.jsx';
 import Gauge, { fgTone } from './Gauge.jsx';
 import { SocialIcons } from '../Social.jsx';
+import { TokenCA, TokenChip } from '../Token.jsx';
 import { computePortfolio, fmtMoney, fmtPct, fmtPrice, inCurrency, itemKey, setDesk, useDesk, usePrices } from '../desk/store.js';
 import { apiUrl } from '../api.js';
 
@@ -148,6 +149,7 @@ export default function Dashboard() {
           <a href="/status">Status</a>
         </nav>
         <div className="topbar-right">
+          <TokenChip />
           <SocialIcons />
           <button className="btn btn-primary btn-sm" onClick={openChat}>Ask QUBE</button>
         </div>
@@ -402,6 +404,7 @@ export default function Dashboard() {
           </Card>
         </div>
 
+        <TokenCA className="dash-token" />
         <p className="dash-foot">
           Live data: Binance (crypto), Twelve Data (US stocks), CoinGecko and alternative.me (sentiment). Your watchlist, portfolio and alerts are stored only in this
           browser. Information, not financial advice.

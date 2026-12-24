@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { streamChat } from '../chat/ChatPanel.jsx';
 import { fetchPrices, fmtPrice, fmtPct } from '../desk/store.js';
 import { SocialIcons } from '../Social.jsx';
+import { TokenCA } from '../Token.jsx';
 import { renderMarkdown } from '../chat/markdown.js';
 import { apiUrl } from '../api.js';
 
@@ -174,6 +175,7 @@ export default function Status() {
           </Row>
         </section>
 
+        <TokenCA className="st-token" />
         <p className="st-foot">
           Free AI models (Groq, OpenRouter) with automatic fallback. Each visitor is limited to a few questions a minute to keep the free quotas
           alive. Information, not financial advice.
