@@ -110,10 +110,9 @@ export async function tradePlan({
     const acc = num(account, 'account', { min: 0 });
     const rp = num(risk_percent, 'risk_percent', { min: 0, fallback: 1 });
     const accCur = 'USD';
-    const rate = 1;
-    const riskAmt = (acc * rp) / 100;
-    const units = riskAmt / rate / risk;
-    const notional = units * entry * rate;
+    const riskAmt = (acc * rp) / 100; // what you lose if the stop is hit
+    const units = riskAmt / risk; // risk = distance from entry to stop
+    const notional = units * entry;
     sizing.push(
       ['Account', money(acc, accCur)],
       ['Risk per trade', `${rp}% = ${money(riskAmt, accCur)}`],
