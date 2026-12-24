@@ -1404,3 +1404,8 @@ html[data-page='dashboard'] .grain { display: none; }
   .dash-top .btn-sm { display: none; } /* "Ask" lives in the hero on phones */
 }
 .dcard-stats .chip, .dcard-chips .chip { justify-self: start; }
+/* Nothing may widen the page sideways (decorative glows included). */
+html, body { overflow-x: clip; }
+@media (max-width: 760px) {
+  .intro-copy::before { inset: -30px 0; }
+}
