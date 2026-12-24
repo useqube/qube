@@ -8,13 +8,34 @@ import { GENERATORS, runGenerator } from './generators.js';
 import { getPrices } from './prices.js';
 import { getSentiment } from './sentiment.js';
 
-const PORT = Number(process.env.API_PORT || 8787);
+// Railway (and most hosts) give the port in PORT and need 0.0.0.0; locally we stay on 127.0.0.1:8787.
+const PORT = Number(process.env.PORT || process.env.API_PORT || 8787);
+const HOST = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
+
+// Browsers may call this API only from these sites.
+const ORIGINS = new Set(
+  (process.env.ALLOWED_ORIGINS || 'https://useqube.org,https://www.useqube.org,http://localhost:5173,http://127.0.0.1:5173').split(',').map((o) => o.trim())
+);
+
+// Per-visitor limits so nobody can burn the free AI and data quotas (requests per minute).
+const LIMITS = { chat: 12, api: 90 };
+const hits = new Map();
+function limited(req, kind) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'anon').split(',')[0].trim();
+  const key = `${kind}:${ip}`;
+  const now = Date.now();
+  const list = (hits.get(key) || []).filter((t) => now - t < 60_000);
+  list.push(now);
+  hits.set(key, list);
+  if (hits.size > 50_000) hits.clear();
+  return list.length > LIMITS[kind];
+}
 const MAX_BODY = 200_000;
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 8_000;
 
 function sendJSON(res, status, data) {
-  res.writeHead(status, { 'content-type': 'application/json' });
+  res.writeHead(status, { 'content-type': 'application/json', ...(res.cors || {}) });
   res.end(JSON.stringify(data));
 }
 
@@ -53,6 +74,8 @@ async function handleChat(req, res) {
     'content-type': 'text/event-stream',
     'cache-control': 'no-cache',
     connection: 'keep-alive',
+    'x-accel-buffering': 'no',
+    ...(res.cors || {}),
   });
   const controller = new AbortController();
   res.on('close', () => controller.abort());
@@ -75,6 +98,18 @@ async function handleChat(req, res) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  const origin = req.headers.origin;
+  if (origin && ORIGINS.has(origin)) {
+    res.cors = { 'access-control-allow-origin': origin, vary: 'Origin' };
+  }
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { ...(res.cors || {}), 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' });
+    return res.end();
+  }
+  if (url.pathname === '/' || url.pathname === '/health') return sendJSON(res, 200, { ok: true, service: 'QUBE API' });
+  if (url.pathname.startsWith('/api/') && limited(req, url.pathname === '/api/chat' ? 'chat' : 'api')) {
+    return sendJSON(res, 429, { error: url.pathname === '/api/chat' ? 'Too many questions in a short time. Wait a minute and try again.' : 'Too many requests. Wait a minute and try again.' });
+  }
   if (req.method === 'GET' && url.pathname === '/api/status') {
     return sendJSON(res, 200, { providers: providerStatus(), tools: toolNames() });
   }
@@ -104,16 +139,21 @@ const server = http.createServer(async (req, res) => {
       return sendJSON(res, 400, { error: err.message });
     }
     if (!GENERATORS[body.type]) return sendJSON(res, 400, { error: 'Unknown generator.' });
-    const out = await runGenerator(body.type, body.input && typeof body.input === 'object' ? body.input : {});
+    let out;
+    try {
+      out = await runGenerator(body.type, body.input && typeof body.input === 'object' ? body.input : {});
+    } catch (err) {
+      return sendJSON(res, 502, { error: err.message });
+    }
     return typeof out === 'string' ? sendJSON(res, 422, { error: out }) : sendJSON(res, 200, out);
   }
   sendJSON(res, 404, { error: 'Not found' });
 });
 
-// Bind to localhost only: this server holds your API keys.
-server.listen(PORT, '127.0.0.1', () => {
+// Locally this binds to 127.0.0.1 only; on a host (PORT set) it listens on all interfaces.
+server.listen(PORT, HOST, () => {
   const ready = providerStatus().filter((p) => p.configured).map((p) => p.label);
-  console.log(`QUBE API on http://127.0.0.1:${PORT}`);
+  console.log(`QUBE API on http://${HOST}:${PORT}`);
   console.log(ready.length ? `AI providers: ${ready.join(', ')}` : 'No AI provider keys yet. Add them to .env (see .env.example).');
   console.log(`Tools: ${toolNames().join(', ')}`);
 });

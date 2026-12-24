@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { apiUrl } from '../api.js';
 
 // The Desk: watchlist, portfolio and price alerts. Everything is kept in this browser
 // (localStorage) only; prices come from the local API (/api/prices).
@@ -69,7 +70,7 @@ export const itemKey = (i) => `${i.asset}:${String(i.symbol).toUpperCase()}`;
 export const sameItem = (a, b) => itemKey(a) === itemKey(b);
 
 export async function fetchPrices(items) {
-  const res = await fetch('/api/prices', {
+  const res = await fetch(apiUrl('/api/prices'), {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ items }),

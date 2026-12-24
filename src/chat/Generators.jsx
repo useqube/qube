@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Machine from './Machine.jsx';
 import GeneratorCard, { screenFromCard } from './GeneratorCard.jsx';
+import { apiUrl } from '../api.js';
 
 // The Generators tab: pick a machine, fill in a few inputs, and it builds a finished
 // output from live data via POST /api/generate (no AI quota used). "Explain with QUBE"
@@ -119,7 +120,7 @@ export default function Generators({ initial, preset, onExplain }) {
     const started = performance.now();
     let next;
     try {
-      const res = await fetch('/api/generate', {
+      const res = await fetch(apiUrl('/api/generate'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ type: id, input }),

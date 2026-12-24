@@ -35,7 +35,7 @@
 - [How it works](#how-it-works)
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
-- [Deploy (Cloudflare Workers)](#deploy-cloudflare-workers)
+- [Deploy](#deploy)
 - [Data sources](#data-sources)
 
 ---
@@ -138,9 +138,8 @@ qube/
 ├── public/                    # logo, favicons, og-image, manifest
 ├── brand/                     # logo and avatar renders (+ the pages that render them)
 ├── docs/screens/              # screenshots used in this README
-├── wrangler.jsonc             # Cloudflare Worker config: domain, rate limits, assets
-├── worker/
-│   └── index.js               # production entry: website + API on Cloudflare Workers
+├── wrangler.jsonc             # website hosting on Cloudflare (static files, domain)
+├── railway.json               # API hosting on Railway (start command, health check)
 ├── scripts/
 │   └── dev.mjs                # runs the website and the API together
 ├── server/                    # QUBE API (Node, no framework)
@@ -215,17 +214,28 @@ At least one AI key is required. Crypto (Binance), FX (Frankfurter), macro data 
 | `npm run web` | website only (Vite) |
 | `npm run api` | API only |
 | `npm run build` | production build into `dist/` |
-| `npm run deploy` | build and deploy to Cloudflare Workers |
+| `npm run deploy` | build the website and deploy it to Cloudflare |
+| `npm start` | API only, for hosting (uses `PORT`) |
 
 ---
 
-## Deploy (Cloudflare Workers)
+## Deploy
 
-Live at **https://useqube.org**. One Worker (`worker/index.js`) serves the built website from `dist/` and the same API as `server/`. `wrangler.jsonc` sets the custom domain, a per-visitor rate limit on `/api/*` and single-page routing for `/dashboard`.
+Live at **https://useqube.org**.
+
+| Part | Where | Config |
+|---|---|---|
+| Website (`dist/`) | Cloudflare, static files with single-page routing for `/dashboard` and `/status` | `wrangler.jsonc` |
+| API (`server/`) | Railway, `node server/index.js` with a `/health` check | `railway.json` |
+
+The API keys are Railway variables, never in the website. The API only answers browsers on the allowed sites (`ALLOWED_ORIGINS`) and limits each visitor to a few questions a minute. The website finds the API through `src/api.js` (or `VITE_API_URL` at build time).
 
 ```bash
+# API
+railway up
+
+# website
 npx wrangler login
-npx wrangler secret put GROQ_API_KEY   # repeat for each key you use
 npm run deploy
 ```
 

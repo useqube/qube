@@ -1,0 +1,10 @@
+# Only the API runs on Railway; skip media, screenshots and local files.
+brand/
+docs/
+_backup/
+coding-agent/
+dist/
+.wrangler/
+node_modules/
+.env
+.env.*

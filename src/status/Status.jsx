@@ -3,6 +3,7 @@ import { streamChat } from '../chat/ChatPanel.jsx';
 import { fetchPrices, fmtPrice, fmtPct } from '../desk/store.js';
 import { SocialIcons } from '../Social.jsx';
 import { renderMarkdown } from '../chat/markdown.js';
+import { apiUrl } from '../api.js';
 
 // /status: live proof that the backend works. Every row is fetched now, in your browser,
 // and the crypto price is cross-checked against Binance directly (no QUBE server in between).
@@ -37,7 +38,7 @@ export default function Status() {
   useEffect(() => {
     document.title = 'Status · QUBE';
     const t0 = performance.now();
-    fetch('/api/status')
+    fetch(apiUrl('/api/status'))
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.error || r.status);
@@ -51,7 +52,7 @@ export default function Status() {
       .then((r) => r.json())
       .then((j) => setDirect({ state: 'ok', price: Number(j.price), at: new Date().toISOString() }))
       .catch((e) => setDirect({ state: 'fail', error: e.message }));
-    fetch('/api/sentiment')
+    fetch(apiUrl('/api/sentiment'))
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.error || r.status);

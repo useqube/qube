@@ -7,6 +7,7 @@ import Machine from './Machine.jsx';
 import GeneratorCard, { cardToText } from './GeneratorCard.jsx';
 import Generators, { GENERATORS } from './Generators.jsx';
 import Desk from '../desk/Desk.jsx';
+import { apiUrl } from '../api.js';
 
 const STORAGE_KEY = 'qube-chat-v1';
 
@@ -49,7 +50,7 @@ const loadHistory = () => {
 
 // Reads the server-sent event stream from /api/chat and calls onEvent for each event.
 export async function streamChat(messages, signal, onEvent) {
-  const res = await fetch('/api/chat', {
+  const res = await fetch(apiUrl('/api/chat'), {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ messages }),
@@ -140,7 +141,7 @@ export default function ChatPanel({ open, onClose, prompt, onPromptUsed, generat
   // Check which providers and tools the server has.
   useEffect(() => {
     if (!open) return;
-    fetch('/api/status')
+    fetch(apiUrl('/api/status'))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('offline'))))
       .then((data) => setServer({ state: 'ok', ...data }))
       .catch(() => setServer({ state: 'offline', providers: [], tools: [] }));

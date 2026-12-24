@@ -8,6 +8,7 @@ import { COLORS } from '../desk/Desk.jsx';
 import Gauge, { fgTone } from './Gauge.jsx';
 import { SocialIcons } from '../Social.jsx';
 import { computePortfolio, fmtMoney, fmtPct, fmtPrice, inCurrency, itemKey, setDesk, useDesk, usePrices } from '../desk/store.js';
+import { apiUrl } from '../api.js';
 
 // The dashboard (/dashboard): one screen with what a returning user needs every day.
 // Every number comes from live data (/api/prices, the market brief) or the user's own
@@ -90,7 +91,7 @@ export default function Dashboard() {
   const [brief, setBrief] = useState({ data: null, error: null });
   useEffect(() => {
     const load = () =>
-      fetch('/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'market_brief', input: {} }) })
+      fetch(apiUrl('/api/generate'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'market_brief', input: {} }) })
         .then((r) => r.json())
         .then((j) => (j.card?.data ? setBrief({ data: j.card.data, card: j.card, error: null }) : setBrief((b) => ({ ...b, error: j.error || 'unavailable' }))))
         .catch(() => setBrief((b) => ({ ...b, error: 'The QUBE server is not reachable.' })));
@@ -102,7 +103,7 @@ export default function Dashboard() {
   const [senti, setSenti] = useState(null);
   useEffect(() => {
     const load = () =>
-      fetch('/api/sentiment')
+      fetch(apiUrl('/api/sentiment'))
         .then((r) => r.json())
         .then((j) => !j.error && setSenti(j))
         .catch(() => {});
