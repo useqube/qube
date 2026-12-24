@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QUBE avatar render (temporary)</title>
+    <style>
+      html, body { margin: 0; background: #888; }
+      #frame { position: relative; width: 1000px; height: 1000px; overflow: hidden; }
+      #net, #gl { position: absolute; inset: 0; width: 1000px; height: 1000px; }
+    </style>
+  </head>
+  <body>
+    <div id="frame">
+      <svg id="net" viewBox="0 0 1000 1000"></svg>
+      <canvas id="gl" width="2000" height="2000"></canvas>
+    </div>
+    <script type="module" src="/brand/avatar-render.js"></script>
+  </body>
+</html>
